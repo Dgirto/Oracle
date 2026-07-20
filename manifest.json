@@ -1,9 +1,14 @@
 {
   "id": "oracle",
   "name": "Oracle Database",
+  "name_en": "Oracle Database",
   "version": "1.0.0",
   "description": "Consulta de solo lectura a bases de datos Oracle: tablas, datos, estadísticas y EXPLAIN PLAN de queries",
+  "description_en": "Read-only queries against Oracle databases: tables, data, statistics and query EXPLAIN PLAN",
+  "icon": "icon.svg",
   "category": "database",
+  "category_en": "database",
+  "keywords": ["oracle", "sql", "database", "base de datos", "solo lectura", "read-only"],
   "library": {
     "package": "ruvic-oracle-connector",
     "install": "pip install git+https://github.com/Dgirto/Oracle.git#subdirectory=lib",
