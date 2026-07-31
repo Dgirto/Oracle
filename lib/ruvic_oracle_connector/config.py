@@ -12,16 +12,31 @@ from dataclasses import dataclass
 
 ENV_PREFIX = "RUVIC_ORACLE_"
 
+_TRUE_VALUES = {"1", "true", "yes", "on"}
+
+
+def _as_bool(value: str | None, default: bool) -> bool:
+    if value is None or value == "":
+        return default
+    return value.strip().lower() in _TRUE_VALUES
+
 
 @dataclass(frozen=True)
 class OracleConfig:
-    """Parámetros de conexión a Oracle Database."""
+    """Parámetros de conexión a Oracle Database.
+
+    use_tcps=True (obligatorio para Oracle Autonomous Database / OCI, y
+    para cualquier listener configurado con TLS) usa el protocolo TCPS
+    (Oracle Net cifrado). use_tcps=False es para instancias on-premise
+    con el listener en TCP plano (comportamiento histórico por defecto).
+    """
 
     host: str
     port: int
     service_name: str
     username: str
     password: str
+    use_tcps: bool = False
     connect_timeout: int = 10
 
     @classmethod
@@ -53,5 +68,6 @@ class OracleConfig:
             service_name=os.environ[f"{ENV_PREFIX}SERVICE_NAME"],
             username=os.environ[f"{ENV_PREFIX}USERNAME"],
             password=os.environ[f"{ENV_PREFIX}PASSWORD"],
+            use_tcps=_as_bool(os.environ.get(f"{ENV_PREFIX}USE_TCPS"), False),
             connect_timeout=int(os.environ.get(f"{ENV_PREFIX}CONNECT_TIMEOUT", "10")),
         )

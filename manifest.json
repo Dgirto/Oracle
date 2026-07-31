@@ -43,6 +43,14 @@
           "help_text": "Nombre del servicio registrado en el listener (no el SID)"
         },
         {
+          "key": "use_tcps",
+          "label": "Usar TCPS (Oracle Net cifrado)",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "help_text": "OBLIGATORIO para Oracle Autonomous Database / OCI (usa la cadena de conexión con Autenticación TLS = 'TLS', no 'TLS mutua', y el puerto 1521). Déjalo desactivado solo para una instancia on-premise con el listener en TCP plano."
+        },
+        {
           "key": "username",
           "label": "Usuario",
           "type": "text",

@@ -144,6 +144,7 @@ class OracleClient:
                 host=self.config.host,
                 port=self.config.port,
                 service_name=self.config.service_name,
+                protocol="tcps" if self.config.use_tcps else "tcp",
                 tcp_connect_timeout=self.config.connect_timeout,
             )
         except oracledb.Error as exc:

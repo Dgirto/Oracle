@@ -31,6 +31,7 @@ El código generado **NUNCA hardcodea credenciales**. Siempre se leen de variabl
 | `RUVIC_ORACLE_SERVICE_NAME` | Service name del listener (ej. `ORCLPDB1`) |
 | `RUVIC_ORACLE_USERNAME` | Usuario |
 | `RUVIC_ORACLE_PASSWORD` | Contraseña |
+| `RUVIC_ORACLE_USE_TCPS` | (opcional) `true` para TCPS — obligatorio en Autonomous Database / OCI |
 | `RUVIC_ORACLE_CONNECT_TIMEOUT` | (opcional) timeout en segundos |
 
 Si estas variables NO existen, el conector no está configurado: no generes código que lo use; indica al usuario que lo configure en **Settings → Conectores**.

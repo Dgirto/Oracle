@@ -40,15 +40,35 @@ GRANT SELECT ON esquema.tabla TO ruvic_reader;
   los objetos sobre los que el usuario tiene privilegios.
 - No se otorgan permisos de escritura ni administración.
 
+## Oracle Autonomous Database (OCI)
+
+Autonomous Database exige conexiones cifradas (Oracle Net sobre TLS,
+protocolo TCPS) — una conexión TCP plana es rechazada por el servidor
+(el driver falla con `DPY-4011: the database or network closed the
+connection`, no con un error de autenticación). Para conectarte a una
+Autonomous Database:
+
+- Activá **`RUVIC_ORACLE_USE_TCPS=true`** (campo "Usar TCPS" en el
+  formulario).
+- En la instancia, configurá **Tipo de acceso** con una lista de
+  control de acceso (ACL) que permita las IPs necesarias, y en
+  **Autenticación TLS mutua (mTLS)** elegí **"No necesario"** (esto
+  requiere primero tener una ACL configurada) — así te conectás con
+  usuario/contraseña normales, sin necesitar el wallet.
+- Usá los valores de la cadena de conexión con **Autenticación TLS =
+  "TLS"** (no "TLS mutua") en la pestaña "Conexión de base de datos":
+  host, puerto `1521` y el `service_name` (ej. el nivel `_tp`).
+
 ## Variables de entorno (`RUVIC_ORACLE_*`)
 
 | Variable | Obligatoria | Descripción |
 |----------|-------------|-------------|
 | `RUVIC_ORACLE_HOST` | Sí | Host del servidor |
 | `RUVIC_ORACLE_PORT` | No (default `1521`) | Puerto del listener |
-| `RUVIC_ORACLE_SERVICE_NAME` | Sí | Service name (ej. `XEPDB1`, `ORCLPDB1`) — no el SID |
+| `RUVIC_ORACLE_SERVICE_NAME` | Sí | Service name (ej. `XEPDB1`, `ORCLPDB1`, o el de Autonomous Database) — no el SID |
 | `RUVIC_ORACLE_USERNAME` | Sí | Usuario |
 | `RUVIC_ORACLE_PASSWORD` | Sí | Contraseña |
+| `RUVIC_ORACLE_USE_TCPS` | No (default `false`) | `true` para TCPS (obligatorio en Autonomous Database / OCI) |
 | `RUVIC_ORACLE_CONNECT_TIMEOUT` | No (default `10`) | Timeout de conexión en segundos |
 
 ## Pruebas locales
