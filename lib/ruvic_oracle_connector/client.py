@@ -106,12 +106,22 @@ def _human_size(num_bytes: int | None) -> str:
 def _validate_identifier(name: str, kind: str) -> str:
     """Valida nombres de tabla/esquema para evitar inyección SQL y los
     normaliza a MAYÚSCULAS (convención por defecto de Oracle)."""
-    if not _IDENTIFIER_RE.match(name):
+    if not isinstance(name, str) or not _IDENTIFIER_RE.match(name):
         raise OracleDataError(
             f"Nombre de {kind} inválido: {name!r}. "
             "Solo se permiten letras, números, guion bajo, $ y #."
         )
     return name.upper()
+
+
+def _validate_limit(limit: Any, max_limit: int) -> int:
+    """Convierte y acota `limit`, sin dejar escapar TypeError/ValueError crudos."""
+    try:
+        return max(1, min(int(limit), max_limit))
+    except (TypeError, ValueError) as exc:
+        raise OracleDataError(
+            f"limit inválido: {limit!r}. Debe ser un número entero."
+        ) from exc
 
 
 class OracleClient:
@@ -266,7 +276,7 @@ class OracleClient:
         """
         table_u = _validate_identifier(table, "tabla")
         owner = _validate_identifier(schema or self.config.username, "esquema")
-        limit = max(1, min(int(limit), 10_000))
+        limit = _validate_limit(limit, 10_000)
         query = f'SELECT * FROM "{owner}"."{table_u}" WHERE ROWNUM <= :max_rows'
         conn = self._connect()
         try:

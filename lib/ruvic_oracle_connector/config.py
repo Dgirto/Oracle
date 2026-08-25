@@ -40,7 +40,7 @@ class OracleConfig:
     connect_timeout: int = 10
 
     @classmethod
-    def from_env(cls) -> "OracleConfig":
+    def from_env(cls) -> OracleConfig:
         """Construye la configuración desde las variables RUVIC_ORACLE_*.
 
         Raises:
