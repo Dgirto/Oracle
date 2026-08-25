@@ -28,6 +28,13 @@ from .exceptions import (
 from .logging_utils import get_logger
 
 _IDENTIFIER_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_$#]*$")
+_STRING_LITERAL_RE = re.compile(r"'(?:[^']|'')*'")
+
+
+def _has_multiple_statements(sql: str) -> bool:
+    """Detecta un ';' que separa sentencias reales, ignorando los que
+    aparecen dentro de literales de texto (ej. WHERE nota = 'a; b')."""
+    return ";" in _STRING_LITERAL_RE.sub("", sql)
 
 # Códigos ORA-/DPY- que el conector clasifica. Cualquier código no
 # reconocido durante una consulta cae a OracleDataError con el mensaje
@@ -411,7 +418,7 @@ class OracleClient:
             {'total_cost': 154, 'estimated_rows': 8912, 'plan_text': '...'}
         """
         statement = query.strip().rstrip(";")
-        if ";" in statement:
+        if _has_multiple_statements(statement):
             raise OracleDataError(
                 "Solo se permite analizar un statement a la vez (sin ';')."
             )
